@@ -8,8 +8,27 @@
   </head>
   <body>
     <header>
-      <h1>Mergington High School</h1>
-      <h2>Extracurricular Activities</h2>
+      <div class="header-content">
+        <h1>Mergington High School</h1>
+        <h2>Extracurricular Activities</h2>
+      </div>
+      <div class="user-menu">
+        <button
+          id="user-menu-button"
+          class="user-menu-button"
+          type="button"
+          aria-label="Account"
+          aria-expanded="false"
+          aria-controls="user-menu-panel"
+        >
+          <span aria-hidden="true">👤</span>
+        </button>
+        <div id="user-menu-panel" class="user-menu-panel hidden">
+          <span id="user-menu-status">Not signed in</span>
+          <button id="login-button" type="button">Log in</button>
+          <button id="logout-button" class="hidden" type="button">Log out</button>
+        </div>
+      </div>
     </header>
 
     <main>
@@ -23,7 +42,7 @@
 
       <section id="signup-container">
         <h3>Sign Up for an Activity</h3>
-        <form id="signup-form">
+        <form id="signup-form" class="hidden">
           <div class="form-group">
             <label for="email">Student Email:</label>
             <input type="email" id="email" required placeholder="your-email@mergington.edu" />
@@ -37,9 +56,39 @@
           </div>
           <button type="submit">Sign Up</button>
         </form>
+        <p id="teacher-only-message">
+          Teacher sign-in is required to manage activity registrations.
+        </p>
         <div id="message" class="hidden"></div>
       </section>
     </main>
+
+    <dialog id="login-dialog" aria-labelledby="login-title">
+      <form id="login-form">
+        <h3 id="login-title">Teacher sign in</h3>
+        <div class="form-group">
+          <label for="username">Username:</label>
+          <input id="username" name="username" autocomplete="username" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Password:</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+        <div id="login-error" class="error hidden" role="alert"></div>
+        <div class="dialog-actions">
+          <button type="submit">Log in</button>
+          <button id="cancel-login" class="secondary-button" type="button">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </dialog>
 
     <footer>
       <p>&copy; 2026 Mergington High School</p>
