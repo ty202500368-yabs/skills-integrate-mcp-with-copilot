@@ -4,5 +4,12 @@
       "type": "http",
       "url": "https://api.githubcopilot.com/mcp/"
     }
+  },
+  "github": {
+    "type": "http",
+    "url": "https://api.githubcopilot.com/mcp/",
+    "tools": [
+      "*"
+    ]
   }
 }
